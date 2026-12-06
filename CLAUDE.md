@@ -23,20 +23,20 @@ KCP Holdings (지주회사, Knowledge Consulting Platform)
         └ 스마트팜/스마트팩토리 IoT, 군부대 스마트폰 보관함 등
 ```
 
-## 핵심 사업영역 (홈페이지에 소개할 6개 사업)
+## 핵심 사업영역 (홈페이지에 소개할 7개 사업, `lib/content.ts`의 `businessDomains`)
 
 ### KCP 자체 사업
 1. **AX 사업·상품 기획 컨설팅** — AI 전환(AX) 시대 사업모델/상품 설계
-2. **AI 데이터센터 구축 컨설팅·엔지니어링** — 입지·설계 검토, 운영 효율화
-3. **스타트업 컨설팅·투자** — 기술 기반 스타트업 사업화 컨설팅 및 투자
+2. **스타트업 컨설팅·투자** — 기술 기반 스타트업 사업화 컨설팅 및 투자
 
 ### KCP × Smart-E
+3. **AI 데이터센터 구축 컨설팅·엔지니어링** — 사업기획·전력계통, 기술실사(TDD), 운영준비 (→ `/services/ai-datacenter`)
 4. **xEMS 에너지관리솔루션** — 데이터센터 등 에너지 사용 모니터링·최적화
+5. **AI기반 환경 관리** — 환경·산업 플랜트 AI/디지털트윈 (→ `/solutions/ai-wep`)
 
 ### Smart-X
-5. **스마트팜·스마트팩토리 IoT** — 센서 단말~통신~모니터링~제어 end-to-end
-   - 우노보드(Arduino Uno) 센서 데이터 수집, RS485 다중 노드 통합
-6. **IoT 기반 군 스마트폰 보관함** — NFC/RFID 보관자 식별, 원격 잠금·모니터링
+6. **스마트팜·스마트팩토리 IoT** — 센서 단말~통신~모니터링~제어 end-to-end
+7. **IoT 기반 군 스마트폰 보관함** (→ `/solutions/smartvault`)
 
 ## 디자인 방향
 - **톤앤매너**: 기술적이고 신뢰감 있는 느낌, 지주회사다운 안정감
@@ -44,27 +44,36 @@ KCP Holdings (지주회사, Knowledge Consulting Platform)
 - **무드 레퍼런스**: 산업용 소프트웨어, B2B 기술 지주회사 사이트
 
 ## 사이트 구조
-1. Header — 로고 + 회사소개/사업영역/그룹사/문의 네비게이션
-2. Hero — 슬로건(지식에서 시스템까지, AX 시대를 설계하는 그룹)
-3. About — KCP = Knowledge Consulting Platform 의미, 지주회사 포지셔닝
-4. 사업영역(Business Domains) — 6개 카드, 각 카드에 주체(KCP/Smart-E/Smart-X) 라벨 표기
-5. 그룹사(Group Companies) — Smart-E, Smart-X 소개 카드
-6. 협력사(Partners) — 외부 협력사 소개 카드 (그룹사와 동일한 카드 형태), 카드 클릭 시 회사 URL로 이동(URL 없는 경우 클릭 비활성화). 현재 등록: 그리드위즈(코스닥 상장, 에너지 IT), 가온글로벌(AI 인프라 솔루션), 삼성파워텍(수배전반·중전기기), 코오롱글로벌(종합 건설), 맥데이터(IT 인프라 모니터링), 지산그룹(데이터센터·물류센터 개발)
-7. 문의하기 (폼)
-8. Footer — 회사 정보 + 그룹사 정보 병기
+**홈(`/`)**: Header → Hero → About → 사업영역 → AI 데이터센터 대표 서비스(`DatacenterFeature`) → 인사이트 최신 3개(`InsightsPreview`, 공개 글이 없으면 숨김) → 그룹사 → 협력사(카드 클릭 시 회사 URL, URL 없으면 클릭 불가) → 문의하기 → Footer
+
+**하위 페이지**
+- `/services/ai-datacenter` — 상위 서비스: 생애주기, 3개 진입점, 그룹 역량, 대표 수행 경험, 상담 CTA
+- `/services/ai-datacenter/planning-power` · `/tdd` · `/operational-readiness` — 고객 유형별 진입 페이지(`components/service/ServiceDetail.tsx` 템플릿 공용)
+- `/insights`, `/insights/[slug]` — 콘텐츠 허브. 글은 상담으로 이어지는 유입 장치이며 하단 CTA가 관련 서비스 페이지로 연결됨
+- `/solutions/ai-wep`, `/solutions/smartvault` — 개별 솔루션 페이지
+
+**서비스 구조 원칙**: 운영준비는 'AI 데이터센터 구축 컨설팅·엔지니어링'에 속한 요소다. 상위 서비스 하나로 통합해 end-to-end를 보여 주되, 고객 유형별 진입점(개발사=사업기획·전력, 투자·대주단=TDD, 운영사·기관=운영준비)을 따로 둔다. 사업영역 카드는 늘리지 않는다.
+
+## 콘텐츠 운영 규칙
+- **고객사명·지역·부지 정보는 홈페이지 어디에도 쓰지 않는다.** 규모는 "40MW급"처럼 표기한다. 보고서 원문, 실사 결과·지적사항, 계약·제공자료 내용은 게시 금지.
+- 대표 수행 경험은 `lib/datacenter.ts`의 `dcExperience`에서 관리한다. 수행 범위·상태가 비어 있으면 모바일에서는 표시하지 않고, 표에서는 빈 칸으로 둔다. 확인되지 않은 실적은 쓰지 않는다.
+- 서비스 문구(서비스별 설명·접근 방식·산출물, 생애주기, 그룹 역량)는 `lib/datacenter.ts`에서 관리한다.
+- 인사이트 글은 `content/insights/*.md` 한 파일이 한 편이다(파일명이 URL). frontmatter: title, date, category, service(planning-power|tdd|operational-readiness), summary, draft. `draft: true`는 운영 빌드에서 숨겨지고 개발 서버에서만 보인다. 검수 후 `draft`를 지우거나 false로 바꾸면 공개된다.
+- 글에는 출처 없는 통계·법규 수치를 쓰지 않는다. 사용 시 공개 출처를 확인하고 본문에 밝힌다.
+- 문의 폼은 Google 시트 + Apps Script(`google-apps-script/Code.gs`). 서비스 페이지 CTA는 `/?inquiry=값#contact`로 문의 유형을 미리 선택한다(값은 `lib/inquiry.ts`).
 
 ## 기술 스택
 - **프레임워크**: Next.js (React) + TypeScript
 - **스타일링**: Tailwind CSS
 - **배포**: Vercel
-- **문의 폼**: Vercel 서버리스 함수 또는 Resend/Formspree 등 이메일 연동 서비스
+- **문의 폼**: Google 시트 + Apps Script 웹앱 (무료)
 
 ## 개발 원칙
 - 섹션 단위로 개발하고 매 단계 브라우저에서 확인 후 다음 단계로 진행
-- 컴포넌트는 재사용 가능하게 분리 (Hero, BusinessDomains, GroupCompanies, PartnerCompanies, ContactForm 등)
+- 컴포넌트는 재사용 가능하게 분리 (Hero, BusinessDomains, GroupCompanies, PartnerCompanies, ContactForm, service/* 등)
 - 반응형 디자인 필수 (모바일/태블릿/데스크톱)
 - 코드는 TypeScript로 타입 안정성 확보
-- 사업영역/그룹사 데이터는 `lib/content.ts`에서 중앙 관리
+- 사업영역/그룹사/협력사 데이터는 `lib/content.ts`, AI 데이터센터 서비스 데이터는 `lib/datacenter.ts`에서 중앙 관리
 
 ## 참고 사항
 - 이 프로젝트는 바이브 코딩 워크플로우를 익히기 위한 첫 실습 프로젝트이기도 함

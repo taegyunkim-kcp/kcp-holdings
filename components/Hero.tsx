@@ -21,10 +21,10 @@ export default function Hero() {
             사업영역 살펴보기
           </a>
           <a
-            href="#contact"
+            href="/services/ai-datacenter"
             className="rounded-md border border-border px-6 py-3 text-sm font-medium text-muted hover:text-text hover:border-muted transition-colors"
           >
-            문의하기
+            AI 데이터센터 서비스
           </a>
         </div>
       </div>

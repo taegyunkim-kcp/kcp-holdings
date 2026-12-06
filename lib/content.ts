@@ -13,8 +13,10 @@ export const businessDomains = [
     owner: "KCP × Smart-E",
     title: "AI 데이터센터 구축 컨설팅·엔지니어링",
     description:
-      "AI 연산에 특화된 데이터센터 구축을 컨설팅부터 엔지니어링까지 지원합니다. 입지·설계 검토부터 운영 효율화까지 전 과정을 다룹니다.",
-    points: ["AI 데이터센터 구축 컨설팅", "엔지니어링 및 설계 검토", "운영 효율화 전략", "전력계통영향평가 컨설팅"],
+      "AI 연산에 특화된 데이터센터의 사업기획부터 전력계통, 기술실사(TDD), 운영준비까지 컨설팅과 엔지니어링으로 지원합니다.",
+    points: ["사업기획·전력계통영향평가 컨설팅", "기술실사(TDD)", "운영준비 컨설팅", "엔지니어링 및 설계 검토"],
+    href: "/services/ai-datacenter",
+    linkLabel: "AI 데이터센터 서비스 자세히 보기",
   },
   {
     tag: "STARTUP",
@@ -39,6 +41,8 @@ export const businessDomains = [
     description:
       "환경 및 산업 플랜트 구축에 필요한 AI와 디지털트윈 기반 신기술 도입 컨설팅 및 엔지니어링과 기술 소싱 및 구축을 지원합니다.",
     points: ["AI/Digital Twin 소각장 자율운영", "환경 플랜트 설계", "BAT/AI 기반 오염 제어 "],
+    href: "/solutions/ai-wep",
+    linkLabel: "AI-WEP 솔루션 자세히 보기",
   },
   {
     tag: "Smart FARM/FACTORY",
@@ -55,6 +59,8 @@ export const businessDomains = [
     description:
       "NFC/RFID로 보관자를 식별하고 잠금장치를 원격으로 모니터링·제어합니다. 군부대, 학원 등 스마트폰 사용시간 제한이 필요한 환경에 적용합니다.",
     points: ["NFC 기반 보관자 식별", "원격 모니터링", "원격 잠금·해제 제어"],
+    href: "/solutions/smartvault",
+    linkLabel: "SmartVault 솔루션 자세히 보기",
   },
 ];
 
@@ -73,7 +79,6 @@ export const groupCompanies = [
     description:
       "IoT 전 영역을 다루는 자회사로, 스마트팜·스마트팩토리 IoT 단말부터 모니터링 시스템, 군부대 스마트폰 보관함 솔루션까지 개발·사업화를 추진합니다.",
     focus: ["스마트팜·스마트팩토리 IoT", "IoT 모니터링·제어 시스템", "군 스마트폰 보관함 솔루션"],
-    url: "https://www.gridwiz.com/",
   },
 ];
 
